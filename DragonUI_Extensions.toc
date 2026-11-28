@@ -3,6 +3,7 @@
 ## Notes: Extra options for DragonUI (Show on Target visibility mode for unit frames).
 ## Version: 0.1.0
 ## Dependencies: DragonUI, DragonUI_Options
+## OptionalDeps: Journal
 
 TargetVisibility.lua
 AuraVisibility.lua
@@ -15,6 +16,6 @@ NameplateTarget.lua
 NameplateIcons.lua
 ForeverAtlas.lua
 NameplateForever.lua
-BagsterSections.lua
-QuestTrackerTitles.lua
+TooltipScale.lua
 ExtensionsWindow.lua
+JournalKey.lua

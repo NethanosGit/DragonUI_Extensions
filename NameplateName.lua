@@ -112,8 +112,6 @@ if LAYOUT and type(LAYOUT.ApplyNameplateFonts) == "function" and type(LAYOUT.Saf
     function LAYOUT.ApplyNameplateFonts(plateData)
         origFonts(plateData)
         EXT.ApplyTextStyle(plateData and plateData.minaName, EXT.GetNameStyle(), LAYOUT.SafeSetFont)
-        -- A recycled plate may come back at the base size while still scaled (NameplateTarget.lua).
-        if EXT.UpdateNameScale then EXT.UpdateNameScale(plateData) end
     end
 end
 

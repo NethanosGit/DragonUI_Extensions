@@ -13,7 +13,6 @@ local DUI = _G.DragonUI
 if not (DUI and DUI.Nameplates and DUI.Nameplates.layout and DUI.Nameplates.identity) then return end
 
 local NP = DUI.Nameplates
-local LAYOUT = NP.layout
 
 local EXT = _G.DragonUIExtensions or {}
 _G.DragonUIExtensions = EXT
@@ -56,31 +55,6 @@ EXT.TARGET_SCALE_LIMITS = { min = MIN_SCALE, max = MAX_SCALE, step = STEP }
 -- Fraction of the remaining distance covered per second, so the scale eases out smoothly.
 local EASE_SPEED = 14
 local SNAP = 0.002
-
--- The name only follows this share of the extra target scale: a plate scaled x1.5 draws its name at
--- x1.375. Scaling the visuals scales the name too, so its font size is shrunk to compensate.
-local NAME_SCALE_SHARE = 0.75
-
-function EXT.UpdateNameScale(pd)
-    local fs = pd and pd.minaName
-    if not (fs and fs.GetFont and LAYOUT.SafeSetFont) then return end
-    local path, size, flags = fs:GetFont()
-    if not path or not size then return end
-    -- A size we did not set is DragonUI's (or the Name setting's) new base size.
-    if not pd._extNameSet or math.abs(size - pd._extNameSet) > 0.01 then
-        pd._extNameBase = size
-    end
-    local extra = pd._extExtra or 1
-    local m = 1
-    if extra > 1 then
-        m = (1 + NAME_SCALE_SHARE * (extra - 1)) / extra
-    end
-    local want = pd._extNameBase * m
-    if math.abs(size - want) > 0.01 then
-        LAYOUT.SafeSetFont(fs, path, want, flags)
-    end
-    pd._extNameSet = want
-end
 
 local function SetFrameScale(frame, scale)
     if frame and math.abs(frame:GetScale() - scale) > 0.001 then
@@ -133,9 +107,6 @@ driver:SetScript("OnUpdate", function(_, elapsed)
             if pd._extExtra or nextScale ~= 1 then
                 ApplyScale(pd, nextScale)
                 pd._extExtra = nextScale ~= 1 and nextScale or nil
-                if nextScale ~= current then
-                    EXT.UpdateNameScale(pd)
-                end
             end
         end
     end

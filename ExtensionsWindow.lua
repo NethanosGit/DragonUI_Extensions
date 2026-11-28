@@ -352,24 +352,6 @@ PAGES.icons = {
     end,
 }
 
--- Bagster: sectioned inventory instead of category tabs.
-PAGES.bagster = {
-    title = "Bagster",
-    build = function(container)
-        local C = DUI.PanelControls
-        C:AddDescription(container, "Replaces the category tabs on the Bagster inventory with sections: Hearthstone, Potion, Food, Consumable, Ammo, Devices and Quest on top, then Equipment (Armor, Weapon, Trinket, BOE), Crafting, Miscellaneous, Keys and Empty. The rarity filter stays. Needs the Bagster module on in DragonUI. The bank is not changed.")
-        C:AddSpacer(container)
-
-        local section = C:AddSection(container, "Inventory")
-        C:AddToggle(section, {
-            label = "Sectioned Layout",
-            desc = "Show the inventory split into sections instead of using the category tabs.",
-            getFunc = function() return EXT.IsBagsterSections() end,
-            setFunc = function(value) EXT.SetBagsterSections(value) end,
-        })
-    end,
-}
-
 -- Auras: when the player's buffs, debuffs and weapon enchants are shown (AuraVisibility.lua).
 PAGES.auras = {
     title = "Player Auras",
@@ -455,39 +437,32 @@ PAGES.personalresource = {
     end,
 }
 
--- Quest Tracker: level and difficulty colour on quest titles (QuestTrackerTitles.lua).
-PAGES.questtracker = {
-    title = "Quest Tracker",
+-- Tooltip: scale of the game tooltip (TooltipScale.lua).
+PAGES.tooltip = {
+    title = "Tooltip",
     build = function(container)
         local C = DUI.PanelControls
-        if not EXT.SetQuestTrackerLevel then
-            C:AddDescription(container, "Quest title options do not work with this version of DragonUI.")
-            return
-        end
-        C:AddDescription(container, "Quest titles on DragonUI's quest tracker. Needs the Quest Tracker module on in DragonUI.")
+        C:AddDescription(container, "Size of the game tooltip and the item comparison tooltips beside it. 100% is the normal size.")
         C:AddSpacer(container)
 
-        local section = C:AddSection(container, "Quest Titles")
-        C:AddToggle(section, {
-            label = "Show Quest Level",
-            desc = "Shows the quest's level in front of its title, as in [80] Title.",
-            getFunc = function() return EXT.GetQuestTrackerLevel() end,
-            setFunc = function(value) EXT.SetQuestTrackerLevel(value) end,
-        })
-        C:AddToggle(section, {
-            label = "Use Difficulty Color",
-            desc = "Colors the quest title by how hard the quest is for your level (red, orange, yellow, green, gray).",
-            getFunc = function() return EXT.GetQuestTrackerDifficultyColor() end,
-            setFunc = function(value) EXT.SetQuestTrackerDifficultyColor(value) end,
+        local section = C:AddSection(container, "Tooltip Frame")
+        local limits = EXT.TOOLTIP_SCALE_LIMITS
+        C:AddSlider(section, {
+            label = "Scale",
+            desc = "Scale of the tooltip (50% to 200%, default 100%). The tooltip stays at its position set in the editor.",
+            min = limits.min, max = limits.max, step = limits.step,
+            isPercent = true,
+            width = 200,
+            getFunc = function() return EXT.GetTooltipScale() end,
+            setFunc = function(value) EXT.SetTooltipScale(value) end,
         })
     end,
 }
 
 -- Sidebar categories, in order. Each tab key is a PAGES key.
 local CATEGORIES = {
-    { label = "Frames", tabs = { "units", "auras", "personalresource", "nameplates", "questtracker" } },
+    { label = "Frames", tabs = { "units", "auras", "personalresource", "nameplates", "tooltip" } },
     { label = "Bars",   tabs = { "bars", "additional", "xprep" } },
-    { label = "Bags",   tabs = { "bagster" } },
 }
 
 local tabButtons = {}

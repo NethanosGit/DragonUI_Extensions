@@ -54,6 +54,11 @@ Extra options for [DragonUI](../DragonUI), loaded as a separate addon.
   (`modules.nameplates.extLevelStyle`).
   *Horizontal Offset* (-50 to 50) moves the outside level left or right, including its frame and the
   Forever badge (`modules.nameplates.extLevelOffsetX`).
+- **Frames > Tooltip**: *Scale* of the game tooltip and the item comparison tooltips, from 50% to
+  200% (default 100%). The tooltip stays at its position set in DragonUI's editor. Stored as
+  `modules.tooltip.extScale`.
+- **J key**: with the Journal addon loaded, J opens it. This is an override binding; your saved key
+  bindings are not changed.
 
 ## Notes
 
