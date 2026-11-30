@@ -437,12 +437,12 @@ PAGES.personalresource = {
     end,
 }
 
--- Tooltip: scale of the game tooltip (TooltipScale.lua).
+-- Tooltip: scale of the game tooltip (TooltipScale.lua) and its item ID line (TooltipItemID.lua).
 PAGES.tooltip = {
     title = "Tooltip",
     build = function(container)
         local C = DUI.PanelControls
-        C:AddDescription(container, "Size of the game tooltip and the item comparison tooltips beside it. 100% is the normal size.")
+        C:AddDescription(container, "Size and contents of the game tooltip. Scale also applies to the item comparison tooltips beside it; 100% is the normal size.")
         C:AddSpacer(container)
 
         local section = C:AddSection(container, "Tooltip Frame")
@@ -456,12 +456,90 @@ PAGES.tooltip = {
             getFunc = function() return EXT.GetTooltipScale() end,
             setFunc = function(value) EXT.SetTooltipScale(value) end,
         })
+
+        local itemSection = C:AddSection(container, "Item Information")
+        C:AddToggle(itemSection, {
+            label = "Show Item ID",
+            desc = "Show the item's ID on the tooltip when you hover over an item.",
+            getFunc = function() return EXT.IsItemIDShown() end,
+            setFunc = function(value) EXT.SetItemIDShown(value) end,
+        })
+    end,
+}
+
+-- Quest Tracker: puts "[level]" in front of each quest title in DragonUI's tracker. Relies on
+-- DragonUI internals: addon.ObjectiveTracker.AddCollector and Refresh, and the "quest" and "timer"
+-- blocks the tracker builds. Stored as extensions.questtracker.show_level (off by default).
+local OT = DUI.ObjectiveTracker
+if OT and OT.AddCollector and OT.Refresh then
+    function EXT.GetQuestLevelShown()
+        local profile = DUI.db and DUI.db.profile
+        local node = profile and profile.extensions and profile.extensions.questtracker
+        return (node and node.show_level) == true
+    end
+
+    function EXT.SetQuestLevelShown(value)
+        local profile = DUI.db and DUI.db.profile
+        if not profile then return end
+        profile.extensions = profile.extensions or {}
+        profile.extensions.questtracker = profile.extensions.questtracker or {}
+        profile.extensions.questtracker.show_level = value and true or false
+        OT.Refresh()
+    end
+
+    -- A collector sees the blocks before they are laid out, so the longer title wraps and sizes correctly.
+    OT.AddCollector(function(blocks)
+        if not EXT.GetQuestLevelShown() then return end
+        for _, block in ipairs(blocks) do
+            if (block.kind == "quest" or block.kind == "timer") and block.title then
+                local level = block.level
+                -- Timed quest rows carry no level of their own.
+                if not level and block.questLogIndex then
+                    level = select(2, GetQuestLogTitle(block.questLogIndex))
+                end
+                if level and level > 0 then
+                    block.title = "[" .. level .. "] " .. block.title
+                end
+            end
+        end
+    end)
+end
+
+-- Quests: the tracker's levels above, and the quest log and world map ones (QuestLevels.lua).
+PAGES.quests = {
+    title = "Quests",
+    build = function(container)
+        local C = DUI.PanelControls
+        C:AddDescription(container, "Show a quest's level to the left of its title, as in [80] Quest Name.")
+        C:AddSpacer(container)
+
+        local section = C:AddSection(container, "Quest Levels")
+        C:AddToggle(section, {
+            label = "Show in Quest Log",
+            desc = "In the quest log and in the quest list on DragonUI's world map.",
+            getFunc = function() return EXT.IsQuestLogLevelShown() end,
+            setFunc = function(value) EXT.SetQuestLogLevelShown(value) end,
+        })
+        C:AddToggle(section, {
+            label = "Show on World Map Tooltips",
+            desc = "On the tooltip of a quest objective you hover over on the world map.",
+            getFunc = function() return EXT.IsQuestMapLevelShown() end,
+            setFunc = function(value) EXT.SetQuestMapLevelShown(value) end,
+        })
+        if EXT.SetQuestLevelShown then
+            C:AddToggle(section, {
+                label = "Show in Quest Tracker",
+                desc = "In DragonUI's quest tracker. No effect while the Quest Tracker module is turned off in DragonUI Options.",
+                getFunc = function() return EXT.GetQuestLevelShown() end,
+                setFunc = function(value) EXT.SetQuestLevelShown(value) end,
+            })
+        end
     end,
 }
 
 -- Sidebar categories, in order. Each tab key is a PAGES key.
 local CATEGORIES = {
-    { label = "Frames", tabs = { "units", "auras", "personalresource", "nameplates", "tooltip" } },
+    { label = "Frames", tabs = { "units", "auras", "personalresource", "nameplates", "tooltip", "quests" } },
     { label = "Bars",   tabs = { "bars", "additional", "xprep" } },
 }
 

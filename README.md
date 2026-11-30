@@ -57,6 +57,15 @@ Extra options for [DragonUI](../DragonUI), loaded as a separate addon.
 - **Frames > Tooltip**: *Scale* of the game tooltip and the item comparison tooltips, from 50% to
   200% (default 100%). The tooltip stays at its position set in DragonUI's editor. Stored as
   `modules.tooltip.extScale`.
+  *Show Item ID* (off by default) adds the item's ID to the game tooltip when you hover over an
+  item. Stored as `modules.tooltip.extShowItemID`.
+- **Frames > Quests**: puts a quest's level to the left of its title, as in `[80] Quest Name`.
+  *Show in Quest Log* (on by default) covers the quest log and the quest list on DragonUI's world
+  map. *Show on World Map Tooltips* (on by default) covers the tooltip of a quest objective hovered
+  on the world map. *Show in Quest Tracker* (off by default) covers DragonUI's quest tracker, and
+  has no effect while its Quest Tracker module is off. Stored in DragonUI's profile under
+  `extensions.questlevels.log`, `extensions.questlevels.map` and
+  `extensions.questtracker.show_level`.
 - **J key**: with the Journal addon loaded, J opens it. This is an override binding; your saved key
   bindings are not changed.
 
@@ -64,7 +73,7 @@ Extra options for [DragonUI](../DragonUI), loaded as a separate addon.
 
 - Requires DragonUI and DragonUI_Options (both listed as dependencies).
 - Depends on DragonUI internals (`_G.DragonUI`, `addon.VisibilityFade`, `addon.ForeverUI`,
-  `addon.PanelControls`, `addon.Nameplates.layout.ApplyNameplateFonts` and `SafeSetFont`). A DragonUI
+  `addon.PanelControls`, `addon.WorldMap`, `addon.Nameplates.layout.ApplyNameplateFonts` and `SafeSetFont`). A DragonUI
   update that changes these may break this addon.
 - Nothing in DragonUI or DragonUI_Options is modified. The window uses DragonUI's own
   textures and fonts at runtime; nothing is copied into this addon.

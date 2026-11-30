@@ -17,5 +17,7 @@ NameplateIcons.lua
 ForeverAtlas.lua
 NameplateForever.lua
 TooltipScale.lua
+TooltipItemID.lua
+QuestLevels.lua
 ExtensionsWindow.lua
 JournalKey.lua
