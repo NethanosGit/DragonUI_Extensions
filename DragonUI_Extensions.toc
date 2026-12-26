@@ -3,7 +3,7 @@
 ## Notes: Extra options for DragonUI (Show on Target visibility mode for unit frames).
 ## Version: 0.1.0
 ## Dependencies: DragonUI, DragonUI_Options
-## OptionalDeps: Journal
+## OptionalDeps: Journal, RetailPvP
 
 TargetVisibility.lua
 AuraVisibility.lua
@@ -21,3 +21,4 @@ TooltipItemID.lua
 QuestLevels.lua
 ExtensionsWindow.lua
 JournalKey.lua
+RetailPvPSkin.lua
