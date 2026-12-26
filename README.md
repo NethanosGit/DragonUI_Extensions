@@ -68,8 +68,8 @@ Extra options for [DragonUI](../DragonUI), loaded as a separate addon.
   `extensions.questtracker.show_level`.
 - **J key**: with the Journal addon loaded, J opens it. This is an override binding; your saved key
   bindings are not changed.
-- **RetailPvP windows**: with the RetailPvP addon loaded, its upgrade window and its confirmation
-  popups use DragonUI's window, popup and button art. Follows DragonUI's *Stock Windows* module; with
+- **RetailPvP windows**: with the RetailPvP addon loaded, its upgrade window, arena panel and
+  confirmation popups use DragonUI's window, popup and button art. Follows DragonUI's *Stock Windows* module; with
   that off they keep RetailPvP's own look.
 
 ## Notes
